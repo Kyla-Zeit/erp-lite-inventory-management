@@ -2,6 +2,10 @@
 
 A small full-stack project inspired by core ERP workflows: vendors, products, purchase orders, inventory counts, sales orders, and a low-stock dashboard.
 
+## Try it locally
+
+There is no hosted demo, because the app needs its PostgreSQL database, its Express API, and its React front end running together. With Docker and Node.js installed, the three steps under [How to run locally](#how-to-run-locally) bring up the seeded dashboard at http://localhost:5173, with the API at http://localhost:4000. No account, API key, or sign-up is required, and all seed data is fictional demo data.
+
 ## What this project demonstrates
 
 - Product master data
@@ -58,9 +62,12 @@ docker compose up -d
 ```bash
 cd backend
 npm install
-npm run db:setup
+cp .env.example .env   # optional locally; the defaults already match docker-compose.yml
+npm run db:setup       # creates the tables and loads the fictional seed data; re-running it resets the demo data
 npm run dev
 ```
+
+On Windows PowerShell, use `Copy-Item .env.example .env` instead of `cp`.
 
 The API runs at:
 
@@ -99,6 +106,12 @@ POST   /api/sales-orders
 GET    /api/inventory-counts
 POST   /api/inventory-counts
 ```
+Example requests for every endpoint are in [`backend/API_EXAMPLES.md`](backend/API_EXAMPLES.md).
+
 ## Screenshot
 
 ![ERP-Lite Dashboard](frontend/public/dashboard-screenshot.png)
+
+## Licence
+
+No licence file is included, so no licence to reuse this code is granted. It is published as a portfolio project for review.
